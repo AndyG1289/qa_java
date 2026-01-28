@@ -12,7 +12,6 @@ public class LionTest {
     @Test
     public void maleLionHasMane() throws Exception {
         Feline feline = mock(Feline.class);
-
         Lion lion = new Lion("Самец", feline);
 
         assertTrue(lion.doesHaveMane());
@@ -21,7 +20,6 @@ public class LionTest {
     @Test
     public void femaleLionDoesNotHaveMane() throws Exception {
         Feline feline = mock(Feline.class);
-
         Lion lion = new Lion("Самка", feline);
 
         assertFalse(lion.doesHaveMane());
@@ -42,18 +40,29 @@ public class LionTest {
         );
     }
 
+    // ===== getKittens =====
+
     @Test
-    public void getKittensReturnsFelineKittens() throws Exception {
+    public void getKittensReturnsCorrectValue() throws Exception {
         Feline feline = mock(Feline.class);
         when(feline.getKittens()).thenReturn(2);
 
         Lion lion = new Lion("Самец", feline);
 
-        int kittens = lion.getKittens();
+        assertEquals(2, lion.getKittens());
+    }
 
-        assertEquals(2, kittens);
+    @Test
+    public void getKittensCallsFelineGetKittens() throws Exception {
+        Feline feline = mock(Feline.class);
+        Lion lion = new Lion("Самец", feline);
+
+        lion.getKittens();
+
         verify(feline).getKittens();
     }
+
+    // ===== getFood =====
 
     @Test
     public void getFoodReturnsPredatorFood() throws Exception {
@@ -63,9 +72,19 @@ public class LionTest {
 
         Lion lion = new Lion("Самец", feline);
 
-        List<String> food = lion.getFood();
+        assertEquals(
+                List.of("Животные", "Птицы", "Рыба"),
+                lion.getFood()
+        );
+    }
 
-        assertEquals(List.of("Животные", "Птицы", "Рыба"), food);
+    @Test
+    public void getFoodCallsFelineEatMeat() throws Exception {
+        Feline feline = mock(Feline.class);
+        Lion lion = new Lion("Самец", feline);
+
+        lion.getFood();
+
         verify(feline).eatMeat();
     }
 }
